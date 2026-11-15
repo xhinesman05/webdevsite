@@ -17,6 +17,13 @@ Open index.html, or visit https://xhinesman05.github.io/webdevsite/ .
 - http-exchange.svg: original request/response illustration
 
 The site uses semantic HTML, one custom stylesheet, Grid, and Flexbox.
+Milestone 2 adds quiz.html and quiz.js with ten HTTP questions, a ten-minute
+timer, per-question feedback, and reset/retake controls. A score of 7/10 passes.
+The timer begins when the reader presses Start quiz. Timeouts submit the
+current answers automatically, including unanswered questions as zero points.
+The research now includes conditional requests and the distinction between
+Cache-Control: no-cache and no-store.
+
 There are no JavaScript dependencies, CSS frameworks, or external asset requirements.
 All paths between project files are relative so the site also works under a repository path.
 

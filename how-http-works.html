@@ -34,6 +34,9 @@
               <a href="concepts.html">Key concepts</a>
             </li>
             <li>
+              <a href="quiz.html">Self-assessment</a>
+            </li>
+            <li>
               <a href="references.html">References</a>
             </li>
             <li>
@@ -168,6 +171,18 @@ It does not identify or authenticate an individual user.</code>
           <p>For a missing stylesheet, I would reload with the panel open, locate the CSS request, and inspect its status and requested address. A 404 suggests checking the deployed path before rewriting the stylesheet's rules.</p>
           <p>A protocol column can help distinguish the negotiated HTTP version. Cache settings also affect observations, so I would note whether the test used the normal cache or deliberately disabled it. These are investigation steps, not measurements of this example site.</p>
           <p class="source-note">Read more: <a href="https://developer.chrome.com/docs/devtools/network/">Chrome: Network panel overview</a>.</p>
+        </section>
+        <section>
+          <h2>Checking a cached copy before downloading it again</h2>
+          <p>A browser can store a representation together with an ETag supplied by the server. On a later request, it can send that tag in If-None-Match. For a conditional GET, if the representation still matches, the server can respond with 304 Not Modified. The browser can then reuse the stored content.</p>
+          <p>This helps explain the difference between no-cache and no-store. The no-cache directive allows storage but requires validation before reuse. The no-store directive tells a cache not to store the response. When investigating a page that seems outdated, I would check its cache directives and validators together.</p>
+          <pre><code>GET /site.css HTTP/1.1
+Host: example.com
+If-None-Match: "style-v2"
+
+HTTP/1.1 304 Not Modified
+ETag: "style-v2"</code></pre>
+          <p class="source-note">Read more: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests">MDN: Conditional requests</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control">MDN: Cache-Control</a>.</p>
         </section>
         <p class="next-reading">Continue: <a href="versions.html">Modern versions</a>
         </p>

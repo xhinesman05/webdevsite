@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A timed ten-question self-assessment covering HTTP methods, caching, security, and versions.">
+    <meta name="author" content="Xavier Hinesman">
+    <title>HTTP self-assessment | HTTP Explained</title>
+    <link rel="stylesheet" href="site.css">
+  </head>
+  <body>
+    <!-- The skip link lets keyboard users move past the shared navigation. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="index.html">HTTP Explained</a>
+        <p class="site-description">The exchanges behind the page</p>
+        <!-- Every page keeps the same menu and identifies its current destination. -->
+        <nav aria-label="Main navigation">
+          <ul>
+            <li>
+              <a href="index.html">Home</a>
+            </li>
+            <li>
+              <a href="history.html">History</a>
+            </li>
+            <li>
+              <a href="how-http-works.html">How HTTP works</a>
+            </li>
+            <li>
+              <a href="versions.html">Modern versions</a>
+            </li>
+            <li>
+              <a href="concepts.html">Key concepts</a>
+            </li>
+            <li>
+              <a href="quiz.html" aria-current="page">Self-assessment</a>
+            </li>
+            <li>
+              <a href="references.html">References</a>
+            </li>
+            <li>
+              <a href="about.html">About</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading">
+        <h1>Check your HTTP knowledge</h1>
+        <p class="lead">Ten questions about the exchanges behind a web page.</p>
+      </div>
+      <div class="quiz-layout">
+        <div>
+          <p>You have 10 minutes from pressing Start quiz. Each question is worth one point. A score of 7 out of 10 passes. Unanswered questions earn zero points, and the quiz submits automatically when time runs out.</p>
+          <p>For the short answers, capitalization and surrounding spaces do not affect your score. Results include the correct answers so you can review the relevant pages before trying again.</p>
+          <button id="start-quiz" type="button">Start quiz</button>
+          <noscript><p>This self-assessment needs JavaScript enabled to start its timer and calculate results.</p></noscript>
+          <form id="http-quiz">
+            <fieldset id="quiz-questions" disabled>
+              <legend class="visually-hidden">HTTP questions</legend>
+          <fieldset class="quiz-question" id="q1-group">
+            <legend>1. Which HTTP method retrieves a representation of a resource?</legend>
+            <label for="q1">Your answer</label>
+            <input id="q1" name="q1" type="text" autocomplete="off" spellcheck="false">
+          </fieldset>
+          <fieldset class="quiz-question" id="q2-group">
+            <legend>2. Which three-digit status code means Not Found?</legend>
+            <label for="q2">Your answer</label>
+            <input id="q2" name="q2" type="text" autocomplete="off" spellcheck="false">
+          </fieldset>
+          <fieldset class="quiz-question" id="q3-group">
+            <legend>3. Which method is defined as both safe and idempotent?</legend>
+            <label class="quiz-option" for="q3-0"><input id="q3-0" type="radio" name="q3" value="GET"> <span>GET</span></label>
+            <label class="quiz-option" for="q3-1"><input id="q3-1" type="radio" name="q3" value="POST"> <span>POST</span></label>
+            <label class="quiz-option" for="q3-2"><input id="q3-2" type="radio" name="q3" value="CONNECT"> <span>CONNECT</span></label>
+          </fieldset>
+          <fieldset class="quiz-question" id="q4-group">
+            <legend>4. What supplies encryption and integrity protection for an HTTPS connection?</legend>
+            <label class="quiz-option" for="q4-0"><input id="q4-0" type="radio" name="q4" value="TLS"> <span>TLS</span></label>
+            <label class="quiz-option" for="q4-1"><input id="q4-1" type="radio" name="q4" value="The POST method"> <span>The POST method</span></label>
+            <label class="quiz-option" for="q4-2"><input id="q4-2" type="radio" name="q4" value="A 200 status code"> <span>A 200 status code</span></label>
+          </fieldset>
+          <fieldset class="quiz-question" id="q5-group">
+            <legend>5. Which transport does HTTP/3 use?</legend>
+            <label class="quiz-option" for="q5-0"><input id="q5-0" type="radio" name="q5" value="QUIC"> <span>QUIC</span></label>
+            <label class="quiz-option" for="q5-1"><input id="q5-1" type="radio" name="q5" value="The HTTP/1.1 message format"> <span>The HTTP/1.1 message format</span></label>
+            <label class="quiz-option" for="q5-2"><input id="q5-2" type="radio" name="q5" value="FTP"> <span>FTP</span></label>
+          </fieldset>
+          <fieldset class="quiz-question" id="q6-group">
+            <legend>6. Select all the HTTP methods in this list.</legend>
+            <p class="question-help">Choose every correct option. This question earns one point only for the exact set.</p>
+            <label class="quiz-option" for="q6-0"><input id="q6-0" type="checkbox" name="q6" value="GET"> <span>GET</span></label>
+            <label class="quiz-option" for="q6-1"><input id="q6-1" type="checkbox" name="q6" value="POST"> <span>POST</span></label>
+            <label class="quiz-option" for="q6-2"><input id="q6-2" type="checkbox" name="q6" value="HEAD"> <span>HEAD</span></label>
+            <label class="quiz-option" for="q6-3"><input id="q6-3" type="checkbox" name="q6" value="TLS"> <span>TLS</span></label>
+          </fieldset>
+          <fieldset class="quiz-question" id="q7-group">
+            <legend>7. A conditional GET confirms that the cached representation is unchanged. Which response fits?</legend>
+            <label class="quiz-option" for="q7-0"><input id="q7-0" type="radio" name="q7" value="304 Not Modified"> <span>304 Not Modified</span></label>
+            <label class="quiz-option" for="q7-1"><input id="q7-1" type="radio" name="q7" value="404 Not Found"> <span>404 Not Found</span></label>
+            <label class="quiz-option" for="q7-2"><input id="q7-2" type="radio" name="q7" value="500 Internal Server Error"> <span>500 Internal Server Error</span></label>
+          </fieldset>
+          <fieldset class="quiz-question" id="q8-group">
+            <legend>8. Which description matches HTTP being stateless?</legend>
+            <label for="q8">Choose one answer</label>
+            <select id="q8" name="q8">
+              <option value="">Choose an answer</option>
+              <option value="Each request can be understood independently">Each request can be understood independently</option>
+              <option value="Servers cannot store any application data">Servers cannot store any application data</option>
+              <option value="Browsers cannot use cookies">Browsers cannot use cookies</option>
+            </select>
+          </fieldset>
+          <fieldset class="quiz-question" id="q9-group">
+            <legend>9. What does Cache-Control: no-cache allow?</legend>
+            <label class="quiz-option" for="q9-0"><input id="q9-0" type="radio" name="q9" value="Storage, with validation before reuse"> <span>Storage, with validation before reuse</span></label>
+            <label class="quiz-option" for="q9-1"><input id="q9-1" type="radio" name="q9" value="Unconditional reuse forever"> <span>Unconditional reuse forever</span></label>
+            <label class="quiz-option" for="q9-2"><input id="q9-2" type="radio" name="q9" value="No storage under any circumstances"> <span>No storage under any circumstances</span></label>
+          </fieldset>
+          <fieldset class="quiz-question" id="q10-group">
+            <legend>10. What does CORS control in a browser?</legend>
+            <label class="quiz-option" for="q10-0"><input id="q10-0" type="radio" name="q10" value="Whether scripts can access permitted cross-origin responses"> <span>Whether scripts can access permitted cross-origin responses</span></label>
+            <label class="quiz-option" for="q10-1"><input id="q10-1" type="radio" name="q10" value="Whether the user has logged in"> <span>Whether the user has logged in</span></label>
+            <label class="quiz-option" for="q10-2"><input id="q10-2" type="radio" name="q10" value="Whether the server supports HTTPS"> <span>Whether the server supports HTTPS</span></label>
+          </fieldset>
+            </fieldset>
+            <div class="quiz-actions">
+              <button id="submit-quiz" type="submit" disabled>Submit answers</button>
+              <button id="reset-quiz" type="button" class="secondary-button">Reset quiz</button>
+            </div>
+          </form>
+        </div>
+        <aside class="quiz-sidebar">
+          <div class="quiz-clock">
+            <h2>Time remaining</h2>
+            <p id="time-remaining" role="timer" aria-label="Time remaining">10:00</p>
+            <p id="quiz-status" role="status">Ready when you are.</p>
+          </div>
+          <section class="reading-note" aria-labelledby="quiz-review">
+            <h2 id="quiz-review">Review the material</h2>
+            <p><a href="how-http-works.html">Methods, statuses, caching, and security</a></p>
+            <p><a href="versions.html">HTTP versions and QUIC</a></p>
+            <p><a href="concepts.html">Key concepts</a></p>
+          </section>
+        </aside>
+      </div>
+      <section id="quiz-results" hidden aria-labelledby="results-heading" tabindex="-1">
+        <h2 id="results-heading">Your results</h2>
+        <p id="result-summary" class="result-summary"></p>
+        <p id="time-spent"></p>
+        <ol id="question-results" class="question-results"></ol>
+        <button id="retake-quiz" type="button">Retake quiz</button>
+      </section>
+    </main>
+    <!-- The course link and class-project note appear consistently across the site. -->
+    <footer class="site-footer">
+      <p>Created by Xavier Hinesman · Fall 2026</p>
+      <p>This website is a class project for <a href="https://ksuweb.github.io/IT3203/">IT 3203: Intro to Web Development</a> at Kennesaw State University.</p>
+    </footer>
+    <script src="quiz.js" defer></script>
+  </body>
+</html>
