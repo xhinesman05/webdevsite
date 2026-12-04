@@ -68,18 +68,6 @@ tbody th { min-width: 8rem; }
 .site-footer p { margin: 0 0 .4rem; }
 .skip-link { position: absolute; top: -8rem; left: 1rem; background: #fff; padding: .7rem 1rem; z-index: 2; }
 .skip-link:focus { top: .5rem; }
-/* A small-screen rule keeps the existing menu and reading order available. */
-@media (max-width: 760px) {
- .header-inner { padding: 1.25rem 1.2rem 0; }
- #main-content { padding: 2rem 1.2rem; }
- nav ul { gap: 0 1rem; }
- nav a { font-size: .9rem; padding: .55rem 0; }
- .home-layout, .contents-grid { grid-template-columns: minmax(0, 1fr); }
- .home-layout { gap: 1.5rem; }
- .profile-list { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
- .profile-list dd { margin-bottom: .8rem; }
- .site-footer { padding: 1.5rem 1.2rem; }
-}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* The assessment uses the same colors and reading width as the research pages. */
@@ -115,9 +103,60 @@ button:disabled { opacity: .5; cursor: default; }
 .result-summary { padding: 1rem; font-size: 1.2rem; font-weight: bold; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden] { display: none !important; }
-@media (max-width: 760px) {
- .quiz-layout { grid-template-columns: minmax(0, 1fr); }
- .quiz-sidebar { position: static; grid-row: 1; }
- .quiz-sidebar .reading-note { display: none; }
- .quiz-question { padding: .9rem; }
+/* The medium layout follows the reading order when side columns stop fitting. */
+.exchange-steps, .table-hint { display: none; }
+.table-wrap:focus-visible, pre:focus-visible { outline: 3px solid #bb6a13; outline-offset: 3px; }
+.quiz-option { min-height: 44px; align-items: center; }
+.quiz-option:focus-within { outline: 2px solid #bb6a13; outline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .header-inner { padding: 1.25rem 1.5rem 0; }
+  #main-content { padding: 2rem 1.5rem 2.75rem; }
+  .home-layout, .quiz-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .quiz-sidebar { position: static; grid-row: 1; }
+  .quiz-sidebar .reading-note { display: none; }
+}
+
+/* Small screens keep the navigation visible and give controls space to tap. */
+@media (max-width: 600px) {
+  .header-inner { padding: 1rem 1rem .85rem; }
+  .site-description { margin-bottom: .7rem; }
+  nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .5rem; }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .35rem .45rem;
+    font-size: .9rem;
+    border-radius: .25rem;
+  }
+  nav a[aria-current="page"] { background: #2e4a63; }
+  #main-content { padding: 1.65rem 1rem 2.4rem; overflow-wrap: anywhere; }
+  .page-heading { margin-bottom: 1.5rem; }
+  h1 { font-size: clamp(1.7rem, 7vw, 2.25rem); }
+  .lead { font-size: 1.05rem; }
+  .contents-grid, .profile-list { grid-template-columns: minmax(0, 1fr); }
+  .contents-grid { gap: .5rem; }
+  .profile-list { gap: .2rem; }
+  .profile-list dd { margin-bottom: .8rem; }
+  .site-footer { padding: 1.4rem 1rem; }
+
+  /* Replace the wide diagram with the same exchange written as two steps. */
+  .exchange-diagram { display: none; }
+  .exchange-steps { display: grid; gap: .65rem; padding: .85rem .85rem .85rem 2.1rem; background: #edf3f7; }
+  .exchange-steps li { margin-bottom: 0; }
+  .exchange-steps strong { display: block; }
+  /* Keep wide tables scrollable within the article without shrinking their type. */
+  .table-hint { display: block; margin-bottom: .4rem; color: #53606b; font-size: .85rem; }
+  .table-wrap { margin-top: 0; }
+  .table-wrap table { min-width: 34rem; }
+  th, td { padding: .55rem; }
+  pre { padding: .75rem; }
+
+  .quiz-question { padding: .85rem; }
+  .quiz-question input[type="text"], .quiz-question select, button { min-height: 44px; }
+  .quiz-actions { display: grid; }
+  .quiz-actions button { width: 100%; }
+  .quiz-clock { padding: .75rem 1rem; }
+  #time-remaining { font-size: 1.75rem; margin: .15rem 0; }
 }

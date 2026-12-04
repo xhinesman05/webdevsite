@@ -112,7 +112,8 @@ Frames from these streams may be interleaved.</code>
         </section>
         <section>
           <h2>Comparing the delivery models</h2>
-          <div class="table-wrap">
+          <p class="table-hint">Scroll sideways to see all columns.</p>
+          <div class="table-wrap" role="region" aria-label="Major version differences" tabindex="0">
             <table>
               <caption>Major version differences</caption>
               <thead>
@@ -153,6 +154,12 @@ Frames from these streams may be interleaved.</code>
           <p>I expect continued work to focus on efficient delivery under imperfect network conditions and on compatibility with existing applications. That is an interpretation of the design problems addressed by HTTP/2, HTTP/3, and QUIC, rather than a promise about a future numbered version.</p>
           <p>For my own development work, I would first verify correctness, then measure performance. Reducing unnecessary resources and using sensible caching can matter alongside the protocol negotiated by the host.</p>
           <p class="source-note">Read more: <a href="https://datatracker.ietf.org/doc/html/rfc9110">RFC 9110: HTTP Semantics</a>, <a href="https://www.rfc-editor.org/rfc/rfc9111">RFC 9111: HTTP Caching</a>, <a href="https://www.rfc-editor.org/rfc/rfc9112">RFC 9112: HTTP/1.1</a>, <a href="https://www.rfc-editor.org/rfc/rfc9113">RFC 9113: HTTP/2</a>, <a href="https://www.rfc-editor.org/rfc/rfc9114">RFC 9114: HTTP/3</a>, <a href="https://www.rfc-editor.org/rfc/rfc9000">RFC 9000: QUIC</a>.</p>
+        </section>
+        <section>
+          <h2>Checking which version a browser actually uses</h2>
+          <p>A site can advertise HTTP/3 with an <code>Alt-Svc</code> response header. The request that carries this advertisement may still use HTTP/2. A later request can use HTTP/3 if the browser can reach the advertised endpoint over QUIC.</p>
+          <p>To check a deployment, open the Network panel and enable the Protocol column. Load a page, then compare the protocol used for the document and for its assets on a later load. Record the network, cache setting, and whether the connection was reused. A blocked UDP path can lead the browser to use a TCP-based version instead, so a browser showing <code>h2</code> alone does not identify the cause.</p>
+          <p class="source-note">Read more: <a href="https://www.rfc-editor.org/rfc/rfc9114.html#section-3.1">RFC 9114: Discovering an HTTP/3 endpoint</a>, <a href="https://developer.chrome.com/docs/devtools/network/reference/">Chrome: Network features reference</a>.</p>
         </section>
         <p class="next-reading">Continue: <a href="concepts.html">Key concepts</a>
         </p>

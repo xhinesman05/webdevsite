@@ -184,6 +184,14 @@ HTTP/1.1 304 Not Modified
 ETag: "style-v2"</code></pre>
           <p class="source-note">Read more: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests">MDN: Conditional requests</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control">MDN: Cache-Control</a>.</p>
         </section>
+        <section>
+          <h2>One response, two cache policies</h2>
+          <p>A browser cache serves one user. A content delivery network (CDN) can serve the same public response to many users. A news site might give a headline feed a short browser lifetime so readers see updates, while letting its CDN reuse the feed longer to reduce requests to the origin.</p>
+          <pre><code>Cache-Control: max-age=30
+CDN-Cache-Control: max-age=120</code></pre>
+          <p>In this example, a CDN that implements the targeted header uses the 120-second policy for its copy. The browser uses the 30-second policy in the general header. For an account page with user-specific data, choose a policy that keeps it out of shared caches. The right policy depends on who can reuse the response and how stale it can safely become.</p>
+          <p class="source-note">Read more: <a href="https://www.rfc-editor.org/rfc/rfc9213.html">RFC 9213: Targeted HTTP Cache Control</a>, <a href="https://www.rfc-editor.org/rfc/rfc9111.html">RFC 9111: HTTP Caching</a>.</p>
+        </section>
         <p class="next-reading">Continue: <a href="versions.html">Modern versions</a>
         </p>
       </div>

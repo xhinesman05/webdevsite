@@ -24,6 +24,11 @@ current answers automatically, including unanswered questions as zero points.
 The research now includes conditional requests and the distinction between
 Cache-Control: no-cache and no-store.
 
+Milestone 3 adds separate medium and narrow layouts, larger touch targets,
+a readable narrow-screen version of the exchange diagram, and scrollable
+comparison tables. The research also includes targeted caching and practical
+HTTP version checks.
+
 There are no JavaScript dependencies, CSS frameworks, or external asset requirements.
 All paths between project files are relative so the site also works under a repository path.
 
